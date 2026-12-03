@@ -457,3 +457,6 @@ ljGraph2
                ,EPS "plots/15_10_ii.eps"
                ,Key Nothing
                ] [0,0.1..100] (ljPosition 1 1 1 5)
+
+pingpongStates1DEC :: [State1D]
+pingpongStates1DEC = statesTXVEC 0.1 0.0027 (0,0.1,0) dampedHOForces
