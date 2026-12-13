@@ -467,3 +467,23 @@ ljGraph2
 
 pingpongStates1DEC :: [State1D]
 pingpongStates1DEC = statesTXVEC 0.1 0.0027 (0,0.1,0) dampedHOForces
+
+instance RealVectorSpace (R,R) where
+    (dtdt0, dvdt0) +++ (dtdt1, dvdt1) = (dtdt0 + dtdt1, dvdt0 + dvdt1)
+    scale w (dtdt0, dvdt0) = (w * dtdt0, w * dvdt0)
+
+instance Diff (Time,Velocity) (R,R) where
+    shift dt (dtdt,dvdt) (t,v)
+        = (t + dtdt * dt, v + dvdt * dt)
+
+updateTV' :: R                          -- dt for stepping
+          -> Mass
+          -> [(Time,Velocity) -> Force] -- list of force funcs
+          -> (Time,Velocity)            -- current state
+          -> (Time,Velocity)            -- new state
+updateTV' dt m fs st0 
+    = let deriv st =
+            let fNet = sum [f st | f <- fs]
+                acc = fNet / m
+            in (1 :: R,acc)
+      in euler dt deriv st0
