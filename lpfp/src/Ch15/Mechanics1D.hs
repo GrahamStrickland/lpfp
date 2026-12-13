@@ -332,6 +332,13 @@ positionFtxvEC :: R                   -- time step
                -> Time -> Position    -- position function
 positionFtxvEC dt m txv0 fs = position1D (statesTXVEC dt m txv0 fs)
 
+velocityFtxvEC :: R                   -- time step
+               -> Mass
+               -> State1D             -- initial state
+               -> [State1D -> Force]  -- list of force funcs
+               -> Time -> Velocity    -- velocity function
+velocityFtxvEC dt m txv0 fs = velocity1D (statesTXVEC dt m txv0 fs)
+
 linearSpringPositionEC :: R -> (Time -> Position)
 linearSpringPositionEC dt = positionFtxvEC dt 3 (0,0.01,0) [springForce 100000]
 
