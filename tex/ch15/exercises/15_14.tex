@@ -1,0 +1,36 @@
+% Exercise 15.14
+We have the following results from \verb|GHCi| for the Euler method:
+\begin{lstlisting}
+ghci> solver (euler 1) exponential (0,1,1) !! 8
+(8.0,256.0,256.0)
+ghci> solver (euler 0.1) exponential (0,1,1) !! 80
+(7.999999999999988,2048.4002145854665,2048.4002145854665)
+ghci> solver (euler 0.01) exponential (0,1,1) !! 800
+(7.999999999999874,2864.8311229272326,2864.8311229272326)
+ghci> solver (euler 0.001) exponential (0,1,1) !! 8000
+(8.000000000001005,2969.06588255744,2969.06588255744)
+\end{lstlisting}
+Then, for the Euler-Cromer method, we have:
+\begin{lstlisting}
+ghci> solver (eulerCromer1D 1) exponential (0,1,1) !! 8
+(8.0,2584.0,1597.0)
+ghci> solver (eulerCromer1D 0.1) exponential (0,1,1) !! 80
+(7.999999999999988,3043.379244966009,2895.0121485099035)
+ghci> solver (eulerCromer1D 0.01) exponential (0,1,1) !! 800
+(7.999999999999874,2988.292047106983,2973.387941961757)
+ghci> solver (eulerCromer1D 0.001) exponential (0,1,1) !! 8000
+(8.000000000001005,2981.702046150925,2980.211568008271)
+\end{lstlisting}
+Finally, for the fourth-order Runge-Kutta method, we have:
+\begin{lstlisting}
+ghci> solver (rungeKutta4 1) exponential (0,1,1) !! 8
+(8.0,2894.789038540849,2894.789038540849)
+ghci> solver (rungeKutta4 0.1) exponential (0,1,1) !! 80
+(7.999999999999988,2980.9397011813658,2980.9397011813658)
+ghci> solver (rungeKutta4 0.01) exponential (0,1,1) !! 800
+(7.999999999999874,2980.9579850709247,2980.9579850709247)
+ghci> solver (rungeKutta4 0.001) exponential (0,1,1) !! 8000
+(8.000000000001005,2980.957987041538,2980.957987041538)
+\end{lstlisting}
+We can take the second element of each tuple returned in \verb|GHCi| to recreate
+the results in Table 15-5.
