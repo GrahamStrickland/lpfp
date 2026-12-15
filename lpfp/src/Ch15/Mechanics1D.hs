@@ -487,3 +487,18 @@ updateTV' dt m fs st0
                 acc = fNet / m
             in (1 :: R,acc)
       in euler dt deriv st0
+
+forces :: R -> [State1D -> R]
+forces mu = [\(_t,x,_v) -> -x
+            ,\(_t,x, v) -> mu * (1 - x**2) * v]
+
+vdp :: R -> [(R,R)]
+vdp mu = map (\(_,x,v) -> (x,v)) $ take 10000 $
+         solver (rungeKutta4 0.01) (newtonSecond1D 1 $ forces mu) (0,2,0)
+
+vdpPhasePlanePlot :: IO ()
+vdpPhasePlanePlot = plotPaths [Title "Van der Pol oscillator"
+                              ,XLabel "x"
+                              ,YLabel "v"
+                              ,EPS "plots/VanderPol.eps"
+                              ,Key Nothing] ([vdp 0,vdp 2,vdp 4,vdp 6] :: [[(R,R)]])

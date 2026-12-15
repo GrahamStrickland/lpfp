@@ -10,7 +10,7 @@ import Ch11.PlotPath (plotTXPairs)
 import Ch11.QuadraticPlot (plotQuadratic)
 import Ch11.SinApprox (plotApproxSin)
 import Ch14.Newton2 (bikeGraph, bikeGraphSmooth, carGraph, carPosGraph, childGraph, eulerDEPlot, eulerPlot, pedalCoastAirGraph, pedalCoastAirPosGraph)
-import Ch15.Mechanics1D (dampedHOGraph, dampedHOGraph3, ballGraph, linearSpringGraph, dropVelocityTimeGraph, dropVelocityTimeGraph2, dropVelocityPositionGraph, dropVelocityPositionGraph2, linearSpringComparisonGraph, springFrictionPositionGraph, ljGraph, ljGraph2)
+import Ch15.Mechanics1D (dampedHOGraph, dampedHOGraph3, ballGraph, linearSpringGraph, dropVelocityTimeGraph, dropVelocityTimeGraph2, dropVelocityPositionGraph, dropVelocityPositionGraph2, linearSpringComparisonGraph, springFrictionPositionGraph, ljGraph, ljGraph2, vdpPhasePlanePlot)
 import System.Command
 import System.Directory
 import System.FilePath.Posix (dropExtension, takeExtension, (</>))
@@ -81,6 +81,9 @@ ljGraphPlot = Ch15.Mechanics1D.ljGraph
 ljGraphPlot2 :: IO ()
 ljGraphPlot2 = Ch15.Mechanics1D.ljGraph2
 
+vdpPhasePlanePlotGraph :: IO ()
+vdpPhasePlanePlotGraph = Ch15.Mechanics1D.vdpPhasePlanePlot
+
 filePathHasExtension :: String -> FilePath -> Bool
 filePathHasExtension ext f = takeExtension f == ext
 
@@ -136,6 +139,7 @@ main = do
     springFrictionPositionGraphPlot
     ljGraphPlot
     ljGraphPlot2
+    vdpPhasePlanePlotGraph
 
     files <- getDirectoryContents "plots"
     let epsFilePaths = map ("plots/" </>) (getFilePathsWithExtension files ".eps")
