@@ -10,7 +10,7 @@ import Ch11.PlotPath (plotTXPairs)
 import Ch11.QuadraticPlot (plotQuadratic)
 import Ch11.SinApprox (plotApproxSin)
 import Ch14.Newton2 (bikeGraph, bikeGraphSmooth, carGraph, carPosGraph, childGraph, eulerDEPlot, eulerPlot, pedalCoastAirGraph, pedalCoastAirPosGraph)
-import Ch15.Mechanics1D (dampedHOGraph, dampedHOGraph3, ballGraph, linearSpringGraph, dropVelocityTimeGraph, dropVelocityTimeGraph2, dropVelocityPositionGraph, dropVelocityPositionGraph2, linearSpringComparisonGraph, springFrictionPositionGraph, ljGraph, ljGraph2, vdpPhasePlanePlot)
+import Ch15.Mechanics1D (ballGraph, dampedHOGraph, dampedHOGraph3, dropVelocityPositionGraph, dropVelocityPositionGraph2, dropVelocityTimeGraph, dropVelocityTimeGraph2, linearSpringComparisonGraph, linearSpringGraph, ljGraph, ljGraph2, springFrictionPositionGraph, vdpPhasePlanePlot)
 import System.Command
 import System.Directory
 import System.FilePath.Posix (dropExtension, takeExtension, (</>))
@@ -18,71 +18,71 @@ import System.FilePath.Posix (dropExtension, takeExtension, (</>))
 rockTrajectoryPlot1 :: IO ()
 rockTrajectoryPlot1 = Ch09.RockTrajectory.plot1
 
-carGraphPlot :: IO ()
-carGraphPlot = Ch14.Newton2.carGraph
+carGraphAction :: IO ()
+carGraphAction = Ch14.Newton2.carGraph
 
-carPosGraphPlot :: IO ()
-carPosGraphPlot = Ch14.Newton2.carPosGraph
+carPosGraphAction :: IO ()
+carPosGraphAction = Ch14.Newton2.carPosGraph
 
-childGraphPlot :: IO ()
-childGraphPlot = Ch14.Newton2.childGraph
+childGraphAction :: IO ()
+childGraphAction = Ch14.Newton2.childGraph
 
-bikeGraphPlot :: IO ()
-bikeGraphPlot = Ch14.Newton2.bikeGraph
+bikeGraphAction :: IO ()
+bikeGraphAction = Ch14.Newton2.bikeGraph
 
-pedalCoastAirGraphPlot :: IO ()
-pedalCoastAirGraphPlot = Ch14.Newton2.pedalCoastAirGraph
+pedalCoastAirGraphAction :: IO ()
+pedalCoastAirGraphAction = Ch14.Newton2.pedalCoastAirGraph
 
-pedalCoastAirPosGraphPlot :: IO ()
-pedalCoastAirPosGraphPlot = Ch14.Newton2.pedalCoastAirPosGraph
+pedalCoastAirPosGraphAction :: IO ()
+pedalCoastAirPosGraphAction = Ch14.Newton2.pedalCoastAirPosGraph
 
-bikeGraphSmoothPlot :: IO ()
-bikeGraphSmoothPlot = Ch14.Newton2.bikeGraphSmooth
+bikeGraphSmoothAction :: IO ()
+bikeGraphSmoothAction = Ch14.Newton2.bikeGraphSmooth
 
-eulerGraphPlot :: IO ()
-eulerGraphPlot = Ch14.Newton2.eulerPlot
+eulerGraphAction :: IO ()
+eulerGraphAction = Ch14.Newton2.eulerPlot
 
-eulerDEGraphPlot :: IO ()
-eulerDEGraphPlot = Ch14.Newton2.eulerDEPlot
+eulerDEGraphAction :: IO ()
+eulerDEGraphAction = Ch14.Newton2.eulerDEPlot
 
-dampedHOGraphPlot :: IO ()
-dampedHOGraphPlot = Ch15.Mechanics1D.dampedHOGraph
+dampedHOGraphAction :: IO ()
+dampedHOGraphAction = Ch15.Mechanics1D.dampedHOGraph
 
-dampedHOGraphPlot3 :: IO ()
-dampedHOGraphPlot3 = Ch15.Mechanics1D.dampedHOGraph3
+dampedHOGraphAction3 :: IO ()
+dampedHOGraphAction3 = Ch15.Mechanics1D.dampedHOGraph3
 
-ballGraphPlot :: IO ()
-ballGraphPlot = Ch15.Mechanics1D.ballGraph
+ballGraphAction :: IO ()
+ballGraphAction = Ch15.Mechanics1D.ballGraph
 
-linearSpringGraphPlot :: IO ()
-linearSpringGraphPlot = Ch15.Mechanics1D.linearSpringGraph
+linearSpringGraphAction :: IO ()
+linearSpringGraphAction = Ch15.Mechanics1D.linearSpringGraph
 
-dropVelocityTimeGraphPlot :: IO ()
-dropVelocityTimeGraphPlot = Ch15.Mechanics1D.dropVelocityTimeGraph
+dropVelocityTimeGraphAction :: IO ()
+dropVelocityTimeGraphAction = Ch15.Mechanics1D.dropVelocityTimeGraph
 
-dropVelocityTimeGraphPlot2 :: IO ()
-dropVelocityTimeGraphPlot2 = Ch15.Mechanics1D.dropVelocityTimeGraph2
+dropVelocityTimeGraphAction2 :: IO ()
+dropVelocityTimeGraphAction2 = Ch15.Mechanics1D.dropVelocityTimeGraph2
 
-dropVelocityPositionGraphPlot :: IO ()
-dropVelocityPositionGraphPlot = Ch15.Mechanics1D.dropVelocityPositionGraph
+dropVelocityPositionGraphAction :: IO ()
+dropVelocityPositionGraphAction = Ch15.Mechanics1D.dropVelocityPositionGraph
 
-dropVelocityPositionGraphPlot2 :: IO ()
-dropVelocityPositionGraphPlot2 = Ch15.Mechanics1D.dropVelocityPositionGraph2
+dropVelocityPositionGraphAction2 :: IO ()
+dropVelocityPositionGraphAction2 = Ch15.Mechanics1D.dropVelocityPositionGraph2
 
-linearSpringComparisonGraphPlot :: IO ()
-linearSpringComparisonGraphPlot = Ch15.Mechanics1D.linearSpringComparisonGraph
+linearSpringComparisonGraphAction :: IO ()
+linearSpringComparisonGraphAction = Ch15.Mechanics1D.linearSpringComparisonGraph
 
-springFrictionPositionGraphPlot :: IO ()
-springFrictionPositionGraphPlot = Ch15.Mechanics1D.springFrictionPositionGraph
+springFrictionPositionGraphAction :: IO ()
+springFrictionPositionGraphAction = Ch15.Mechanics1D.springFrictionPositionGraph
 
-ljGraphPlot :: IO ()
-ljGraphPlot = Ch15.Mechanics1D.ljGraph
+ljGraphAction :: IO ()
+ljGraphAction = Ch15.Mechanics1D.ljGraph
 
-ljGraphPlot2 :: IO ()
-ljGraphPlot2 = Ch15.Mechanics1D.ljGraph2
+ljGraphAction2 :: IO ()
+ljGraphAction2 = Ch15.Mechanics1D.ljGraph2
 
-vdpPhasePlanePlotGraph :: IO ()
-vdpPhasePlanePlotGraph = Ch15.Mechanics1D.vdpPhasePlanePlot
+vdpPhasePlanePlotAction :: IO ()
+vdpPhasePlanePlotAction = Ch15.Mechanics1D.vdpPhasePlanePlot
 
 filePathHasExtension :: String -> FilePath -> Bool
 filePathHasExtension ext f = takeExtension f == ext
@@ -116,30 +116,30 @@ main = do
     plotTXPairs
 
     -- Chapter 14
-    carGraphPlot
-    carPosGraphPlot
-    childGraphPlot
-    bikeGraphPlot
-    pedalCoastAirGraphPlot
-    bikeGraphSmoothPlot
-    pedalCoastAirPosGraphPlot
-    eulerGraphPlot
-    eulerDEGraphPlot
+    carGraphAction
+    carPosGraphAction
+    childGraphAction
+    bikeGraphAction
+    pedalCoastAirGraphAction
+    bikeGraphSmoothAction
+    pedalCoastAirPosGraphAction
+    eulerGraphAction
+    eulerDEGraphAction
 
     -- Chapter 15
-    dampedHOGraphPlot
-    dampedHOGraphPlot3
-    ballGraphPlot
-    linearSpringGraphPlot
-    dropVelocityTimeGraphPlot
-    dropVelocityTimeGraphPlot2
-    dropVelocityPositionGraphPlot
-    dropVelocityPositionGraphPlot2
-    linearSpringComparisonGraphPlot
-    springFrictionPositionGraphPlot
-    ljGraphPlot
-    ljGraphPlot2
-    vdpPhasePlanePlotGraph
+    dampedHOGraphAction
+    dampedHOGraphAction3
+    ballGraphAction
+    linearSpringGraphAction
+    dropVelocityTimeGraphAction
+    dropVelocityTimeGraphAction2
+    dropVelocityPositionGraphAction
+    dropVelocityPositionGraphAction2
+    linearSpringComparisonGraphAction
+    springFrictionPositionGraphAction
+    ljGraphAction
+    ljGraphAction2
+    vdpPhasePlanePlotAction
 
     files <- getDirectoryContents "plots"
     let epsFilePaths = map ("plots/" </>) (getFilePathsWithExtension files ".eps")
