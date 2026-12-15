@@ -109,6 +109,7 @@ library
     Ch10.SimpleVec
     Ch14.Newton2
     Ch15.Mechanics1D
+    Ch16.Mechanics3D
     LPFP
   -- other-extensions:
   build-depends:
@@ -116,6 +117,8 @@ library
     base,
     gnuplot,
     gloss,
+    spatial-math,
+    not-gloss
 
   hs-source-dirs: src
   default-language: Haskell2010
