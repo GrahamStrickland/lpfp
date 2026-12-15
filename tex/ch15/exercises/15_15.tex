@@ -1,0 +1,25 @@
+% Exercise 15.15
+For the second-order differential equation
+\[
+    3\frac{d^2x(t)}{dt^2} + 4{\biggl[\frac{dx(t)}{dt}\biggr]}^2 + 5x(t) 
+    = 6\sin{(2t)},
+\]
+we start by letting the independent variable of the coupled set be equal to the 
+independent variable of the second-order equation, namely $t$. Then, we have the
+unknown function of the coupled set given by the unknown function of the 
+second-order equation, i.e., $x(t)$. Finally, the second unknown function of the 
+coupled set is the derivative of the first unknown function with respect to the 
+independent variable, i.e., $y(t)$, where
+\[
+    \frac{dx(t)}{dt} = y(t),
+\]
+which gives us the first differential equation.
+
+The second is then
+\[
+    3\frac{dy(t)}{dt} + 4{[y(t)]}^2 + 5x(t) = 6\sin{(2t)},
+\]
+which we solve for $dy(t)/dt$ to find
+\[
+    \frac{dy(t)}{dt} = 2\sin{(2t)} - \frac{4}{3}{[y(t)]}^2 - \frac{5}{3}x(t). 
+\]
